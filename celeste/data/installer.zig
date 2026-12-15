@@ -14,8 +14,10 @@ pub fn get_languages() ?[3]utils.nt_string {
 }
 
 pub fn install_translation(game_path: utils.string, _: usize) !?utils.InstallerResponse {
-    const content_path = utils.look_for_dir(game_path, "Content") catch "";
-
+    const content_path = utils.look_for_dir(game_path, "Content") catch |e| {
+        std.debug.print("Errorea Content bilatzean: {?}", .{e});
+        return e;
+    };
     const dialog_path = try utils.concat(&.{ content_path, "/Dialog" });
     const txt_path = try utils.concat(&.{ dialog_path, "/euskara.txt" });
     const icon_path = try utils.concat(&.{ dialog_path, "/Icons/euskara.png" });
