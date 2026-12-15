@@ -13,8 +13,10 @@ pub fn get_languages() ?[3]utils.nt_string {
 }
 
 pub fn install_translation(game_path: utils.string, _: usize) !?utils.InstallerResponse {
-    const content_path = utils.look_for_dir(game_path, "AShortHike_Data") catch "";
-
+    const content_path = utils.look_for_dir(game_path, "AShortHike_Data") catch |e| {
+        std.debug.print("Errorea AShortHike_Data bilatzean: {?}", .{e});
+        return e;
+    };
     const txt_path = try utils.concat(&.{ content_path, "/LANG_Euskara.yarn_lines.csv" });
 
     std.debug.print("[{s}] fitxategia kopiatzen...\n", .{txt_path});
