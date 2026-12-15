@@ -19,8 +19,10 @@ pub fn get_languages() ?[3]utils.nt_string {
 }
 
 pub fn install_translation(game_path: utils.string, selected_lang_index: usize) !?utils.InstallerResponse {
-    const content_path = utils.look_for_dir(game_path, "ApeOut_Data") catch "";
-
+    const content_path = utils.look_for_dir(game_path, "ApeOut_Data") catch |e| {
+        std.debug.print("Errorea ApeOut_Data bilatzean: {?}", .{e});
+        return e;
+    };
     const resources_assets_path = try utils.concat(&.{ content_path, "/resources.assets" });
     const resources_assets_file = try std.fs.cwd().openFile(resources_assets_path, .{ .mode = .read_write });
     defer resources_assets_file.close();
