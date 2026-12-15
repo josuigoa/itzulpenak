@@ -20,7 +20,10 @@ pub fn get_languages() ?[3]utils.nt_string {
 
 pub fn install_translation(game_path: utils.string, selected_lang_index: usize) !?utils.InstallerResponse {
 
-    const content_path = utils.look_for_dir(game_path, "Content") catch "";
+    const content_path = utils.look_for_dir(game_path, "Content") catch |e| {
+        std.debug.print("Errorea Content bilatzean: {?}", .{e});
+        return e;
+    };
 
     const eu_statictext = if (selected_lang_index == 0)
         es_statictext
