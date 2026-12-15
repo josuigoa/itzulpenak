@@ -14,7 +14,10 @@ pub fn get_languages() ?[3]utils.nt_string {
 }
 
 pub fn install_translation(game_path: utils.string, _: usize) !?utils.InstallerResponse {
-    const content_path = utils.look_for_dir(game_path, "Paks") catch "";
+    const content_path = utils.look_for_dir(game_path, "Paks") catch |e| {
+        std.debug.print("Errorea Paks bilatzean: {?}", .{e});
+        return e;
+    };
 
     const mod_file_path = try utils.concat(&.{ content_path, "/Storybook-WindowsNoEditor_p.pak" });
     const mod_file = try std.fs.cwd().createFile(mod_file_path, .{});
