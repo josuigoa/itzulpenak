@@ -14,7 +14,10 @@ pub fn get_languages() ?[3]utils.nt_string {
 }
 
 pub fn install_translation(game_path: utils.string, _: usize) !?utils.InstallerResponse {
-    const res_path = utils.look_for_file(game_path, "RES.000") catch "";
+    const res_path = utils.look_for_file(game_path, "RES.000") catch |e| {
+        std.debug.print("Errorea RES.000 bilatzean: {?}", .{e});
+        return e;
+    };
 
     if (std.mem.eql(u8, res_path, "")) {
         return error.FileNotFound;
