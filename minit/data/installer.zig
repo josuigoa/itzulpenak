@@ -13,7 +13,10 @@ pub fn get_languages() ?[3]utils.nt_string {
 }
 
 pub fn install_translation(game_path: utils.string, _: usize) !?utils.InstallerResponse {
-    const loc_path = utils.look_for_file(game_path, "minit_loc.csv") catch "";
+    const loc_path = utils.look_for_file(game_path, "minit_loc.csv") catch |e| {
+        std.debug.print("Errorea minit_loc.csv bilatzean: {?}", .{e});
+        return e;
+    };
 
     std.debug.print("[{s}] fitxategia kopiatzen...\n", .{loc_path});
     const file_txt = try std.fs.cwd().createFile(loc_path, .{});
