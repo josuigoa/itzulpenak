@@ -14,7 +14,10 @@ pub fn get_languages() ?[3]utils.nt_string {
 }
 
 pub fn install_translation(game_path: utils.string, _: usize) !?utils.InstallerResponse {
-    const content_path = utils.look_for_dir(game_path, "Hidden Folks_Data") catch "";
+    const content_path = utils.look_for_dir(game_path, "Hidden Folks_Data") catch |e| {
+        std.debug.print("Errorea Hidden Folks_Data bilatzean: {?}", .{e});
+        return e;
+    };
 
     const resources_assets_path = try utils.concat(&.{ content_path, "/resources.assets" });
     const resources_assets_file = try std.fs.cwd().openFile(resources_assets_path, .{ .mode = .read_write });
