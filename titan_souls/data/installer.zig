@@ -27,7 +27,10 @@ pub fn install_translation(game_path: utils.string, _: usize) !?utils.InstallerR
 }
 
 fn replace_file(game_path: utils.string, file_name: utils.string) !void {
-    const file_path = utils.look_for_file(game_path, file_name) catch "";
+    const file_path = utils.look_for_file(game_path, file_name) catch |e| {
+        std.debug.print("Errorea [{s}] bilatzean: {?}", .{file_name, e});
+        return e;
+    };
 
     if (std.mem.eql(u8, file_path, "")) {
         return error.FileNotFound;
