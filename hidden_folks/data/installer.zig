@@ -1,7 +1,8 @@
 const std = @import("std");
 const utils = @import("utils");
 const builtin = @import("builtin");
-const eu_data = @embedFile("./eu_data.dat");
+const eu_data_2_1_9 = @embedFile("./eu_data_2.1.9.dat");
+const eu_data_old= @embedFile("./eu_data_old.dat");
 
 pub fn comptime_checks() void {}
 
@@ -47,7 +48,7 @@ pub fn install_translation(game_path: utils.string, _: usize) !?utils.InstallerR
             ind += 1;
         }
 
-        for (eu_data) |eu_byte| {
+        for (eu_data_2_1_9) |eu_byte| {
             new_content[ind] = eu_byte;
             ind += 1;
         }

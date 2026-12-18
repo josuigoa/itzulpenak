@@ -34,3 +34,6 @@ super_meat_boy/
 cuphead/
 mixtape
 jokoteknia_aurkezpena/
+*/.zig-cache
+*/zig-out
+*.locres
